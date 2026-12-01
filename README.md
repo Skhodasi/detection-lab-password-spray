@@ -109,7 +109,7 @@ Trigger History:
 2026-11-02 14:44:21 Central Standard Time — Alert fired successfully (re-validated)
 ```
 
-![Splunk alert page showing configuration and Trigger History with a fired event](screenshots/alert-trigger-history.png)
+![Splunk alert page showing configuration and Trigger History with a fired event](screenshots%3A%20alert-trigger-history.png)
 
 This confirms the full detection pipeline works end-to-end, reliably and repeatably: **attack → log generation → forwarding → SIEM ingestion → correlation search → real-time alert.**
 
