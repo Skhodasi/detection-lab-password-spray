@@ -72,9 +72,9 @@ Source_Network_Address:  192.168.56.103   <-- attacker IP
 Source_Port:              45646
 ```
 
-`Source_Network_Address: 192.168.56.103` directly ties this successful authentication to the Kali attacker machine, and `Logon_Type: 3` confirms it came in over the network — not from someone physically at the keyboard. Combined with four rapid-fire failures immediately before it from the same source and account, this is a textbook password spray signature.
+`Source_Network_Address: 192.168.56.103` directly ties this successful authentication to the Kali attacker machine, and `Logon_Type: 3` confirms it came in over the network, not from someone physically at the keyboard. Combined with four rapid-fire failures immediately before it from the same source and account, this is a textbook password-guessing signature. (This lab targets a single account, which is closer to brute force; a true password spray tries one password across many accounts. Detecting that would mean looking for one source IP failing against many different accounts.)
 
-![Successful logon event in Splunk showing Source_Network_Address, Account_Name, and Logon_Type](screenshots/event-4624-success.png)
+![Successful logon event in Splunk showing Source_Network_Address, Account_Name, and Logon_Type](screenshots%3A%20event-4624-success.png)
 
 ## Detection: Splunk Search
 
@@ -137,3 +137,4 @@ A few real-world troubleshooting challenges came up during this project, each re
 - Expand detection coverage to include Kerberos-based authentication attacks
 - Add a correlation rule tying failed→successful logon bursts into a single composite alert
 - Build a lightweight dashboard visualizing logon activity by source IP over time
+- Extend detection to true password spraying: one source IP failing against many different accounts
